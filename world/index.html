@@ -129,7 +129,7 @@ dialog li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:cente
 dialog .ana{width:100%}
 .ist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.ist b{display:block;font:700 30px/1.1 var(--plaka);color:var(--kobalt)}.ist span{font-size:12.5px;color:var(--soluk);line-height:1.2;display:block}
 .dag{display:grid;gap:5px;margin-bottom:18px}.dag div{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font-weight:700;font-size:14px}.dag i{display:block;font-style:normal;background:var(--firuze);color:#fff;border-radius:7px;text-align:right;padding:2px 8px;min-width:24px;width:max-content}
-.alt{margin-top:34px;color:var(--soluk);font-size:14.5px}.alt p{max-width:70ch}.alt h2{font-size:18px;color:var(--murekkep);margin:0 0 6px}.alt p{margin-bottom:10px}.alt a{color:inherit}
+.alt{margin-top:34px;color:var(--soluk);font-size:15.5px;line-height:1.55}.alt p{max-width:70ch}.ipl{padding-left:1.15em;max-width:70ch;display:grid;gap:7px;margin:0 0 20px}.ipl b{color:var(--murekkep);font-weight:600}.alt h2{font-size:18px;color:var(--murekkep);margin:0 0 6px}.alt p{margin-bottom:10px}.alt a{color:inherit}
 .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:4px 0 26px}
 .liste a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:15px;padding:9px 12px;min-height:58px;text-decoration:none;color:var(--murekkep);font-weight:600;font-size:14.5px;line-height:1.2;box-shadow:inset 0 0 0 1.5px var(--cizgi)}
 .liste a:hover{box-shadow:inset 0 0 0 2px var(--kobalt)}.liste img{width:60px;height:42px;object-fit:cover;border-radius:10px;flex:none}.liste a[aria-current]{background:#eaeffc}.liste small{display:block;color:var(--soluk);font-weight:500;font-size:12.5px}
@@ -175,8 +175,10 @@ dialog .ana{width:100%}
   <h2>What is Country of the Day?</h2>
   <p>Every day at midnight a new secret country is chosen, and everyone looks for the same one. You have six guesses. After each guess you see how far away the secret country is and which way to go. The closer you get, the hotter the map.</p>
   <p>Finished for today? Play as much as you like in Practice, or see how many you can name in 60 seconds in Shape Race.</p>
+  <h2>How to find it in fewer guesses</h2><ul class="ipl"><li>Start near the middle of the map. The arrow then rules out about half of it in one go.</li><li>Use the distances together. After two guesses, look for places that fit both. Often only a few are left.</li><li>Distances and arrows are measured between center points. With a very large place, the answer can sit a little off the arrow’s line.</li><li>Once you see that you’re next door, follow the arrow before you try names at random. The number of neighbors, the shape and the first letter usually settle it.</li></ul>
+  <h2>Facts from the map</h2><ul class="ipl"><li><b>Places in this game: </b>158</li><li><b>Most neighbors: </b>Russia, China (14 neighbors)</li><li><b>No land neighbors: </b>14</li><li><b>Farthest apart: </b>Taiwan – Paraguay (≈ 19,930 km)</li></ul>
   <p>Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. Distances are straight lines between center points.</p>
-  <p><a href="../privacy/">Privacy</a></p>
+  <p><a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
  </section>
 </div>
 <dialog id="nas"><h2>How to play</h2><ul>
