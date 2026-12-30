@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://playtumbo.com/sitemap.xml
