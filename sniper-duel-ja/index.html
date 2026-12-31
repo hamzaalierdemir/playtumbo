@@ -133,7 +133,7 @@ function bitis(d){const y=d.yil&&yildiz(),p=$('son');p.innerHTML=`<h2>${kac(d.ba
 const kural=()=>{if(!$('kural').open)$('kural').showModal()};$('sor').onclick=kural;$('kuk').onclick=()=>$('kural').close();$('kural').onclick=e=>{if(e.target===$('kural'))$('kural').close()};
 if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach(a=>{if(!/^http/.test(a.getAttribute('href')))a.href=a.getAttribute('href')+'index.html'});
 const kutu=(a,k,v='')=>`<div class="say"><small>${a}</small><b id="${k}">${v}</b></div>`;
-const SUNUCU='wss://playtumbo-oda.hamzaalierdemirr.workers.dev',SURUM='f5c71c';
+const SUNUCU='wss://playtumbo-oda.hamzaalierdemirr.workers.dev',SURUM='2e8f9e';
 // ODA: 2-4 kişilik canlı oda. Mesajları kendi küçük sunucumuz taşır (playtumbo-oda), oyunu odayı kuran yönetir.
 // Telefon, tablet, bilgisayar fark etmez. Bağlantı kısa süre koparsa kendiliğinden geri gelir
 const RNK=['#e4472f','#3578e5','#2a9d62','#8a4fc7'],TMB=['t0','t1','t2','t3'];
@@ -244,7 +244,7 @@ void main(){vec2 q=u-vec2(0.,o);if(q.y<.01)discard;vec4 c=al(B,q);if(p>.001)c=mi
  t*=1.-k;float o=1.-smoothstep(1.8,2.8,d);float h=smoothstep(R-7.,R-4.,d)*(1.-smoothstep(R-3.,R-1.,d))*.18;vec3 c=vec3(.03,.035,.05)*(k+g+t);float a=max(max(k,g),t*.9);c=mix(c,vec3(.95,.13,.08),o);a=max(a,o);gl_FragColor=vec4(c*step(.001,a)+h,a)*z;}`};
 function prog(f){const s=(t,k)=>{const x=gl.createShader(t);gl.shaderSource(x,k);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(x));return x},p=gl.createProgram();gl.attachShader(p,s(gl.VERTEX_SHADER,VS));gl.attachShader(p,s(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
 function doku(k,g,h){const t=TX[k]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(h)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,g,h,0,gl.RGBA,gl.UNSIGNED_BYTE,arguments[3]);else{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,k==='siper');const m=gl.getParameter(gl.MAX_TEXTURE_SIZE);let r=g;if(g.width>m||g.height>m){const o=m/Math.max(g.width,g.height);r=el('canvas');r.width=g.width*o|0;r.height=g.height*o|0;r.getContext('2d').drawImage(g,0,0,r.width,r.height)}gl.texImage2D(gl.TEXTURE_2D,0,k==='siper'?gl.RGBA:gl.RGB,k==='siper'?gl.RGBA:gl.RGB,gl.UNSIGNED_BYTE,r);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
- if(w2)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,w2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+ if(w2)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,w2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);const sar=k==='taban'?gl.MIRRORED_REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,sar);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,sar)}
 // Boya lekeleri: 4 çeşit sıçrama (parlak, kabarık), altta yumuşak nokta, parıltı, duman, boya topu
 function lekeler(){const r=rast(11),sm=(a,b,x)=>{x=sinir((x-a)/(b-a),0,1);return x*x*(3-2*x)},yap=(n,l)=>{const D=new Uint8Array(n*4*n*4);l.forEach((f,k)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){const[c,g,a]=f(x,y,(x+.5)/n*2-1,(y+.5)/n*2-1),i=(y*n*4+k*n+x)*4;D[i]=sinir(c,0,1)*255;D[i+1]=sinir(g,0,1)*255;D[i+3]=sinir(a,0,1)*255}});return D},n=256,LL=[];
  for(let v=0;v<4;v++){const rr=(a,b)=>a+r()*(b-a),B=[[0,0,.27],[rr(-.12,.12),rr(-.12,.12),.2]],m=9+v*2;for(let i=0;i<m;i++){const a=i/m*6.283+r()*.55,L=.36+r()*.4,q=.07+r()*.05;for(let j=1;j<5;j++)B.push([Math.cos(a)*L*j/4,Math.sin(a)*L*j/4,q*(1.1-j*.2)+(j>3?r()*.035:0)]);if(r()<.65)B.push([Math.cos(a)*(L+.13+r()*.08),Math.sin(a)*(L+.13+r()*.08),.022+r()*.026])}
@@ -260,7 +260,7 @@ const hc=(n)=>{const c=n%YR.st,r=n/YR.st|0;return[(c*YR.cw+1.5)/YR.aw,(r*YR.ch+1
 const lk=(n,x,y,b,c,a=1,d=0,yb=b,top=1,duz=0)=>{const u=kul('leke',n<4?'leke':'zerre');gl.uniform4f(u.E,(n%4)/4+.002,.004,.246,.992);gl.uniform3fv(u.r,c);gl.uniform3f(u.k,a,top,duz);cz(u,x,y,b,yb,d)},BEYAZ=[1,1,1];
 const gorur=(x,y,r)=>Math.abs(x-KM[0])*KM[2]<1+r*KM[2]&&Math.abs(y-KM[1])*KM[3]<1+r*KM[3];
 function resmet(){if(!gl||gl.isContextLost())return;const c=$('cv');gl.viewport(0,0,c.width,c.height);sP=null;const a=nokta(),s=V.s;KM=[a[0],a[1],2*s/W,2*s/H];
- let u=kul('res','taban');gl.uniform4f(u.E,0,0,1,1);gl.uniform2f(u.k,0,0);cz(u,EN/2,BY/2,EN,BY);
+ let u=kul('res','taban');gl.uniform4f(u.E,-.35,-.15,1.7,1.3);gl.uniform2f(u.k,0,0);cz(u,EN/2,BY/2,EN*1.7,BY*1.3);
  u=kul('res','yakin');gl.uniform2f(u.k,.07,.09);YR.y.forEach((y,i)=>{const k=y.k,x=k[0]+k[2]/2,q=k[1]+k[3]/2;if(gorur(x,q,k[2]/2)){gl.uniform4fv(u.E,HC[22+i]);cz(u,x,q,k[2],k[3])}});
  for(const l of LK)if(gorur(l.x,l.y,l.b))lk(l.v,l.x,l.y,l.b,RGB[l.c],.96,l.a,l.b*l.f);
  for(const k of K){if(k===ben||k.git||k.ct<.02)continue;const r=yk(k.y),x=r[0]+r[2]/2,q=r[1]+r[3]/2;if(!gorur(x,q,r[2]/2))continue;const e=k.ct,o=(1-e*e*(3-2*e))*.6+.004*(1+Math.sin(Zmn*1.7+k.no*2)),v=kul('kisi','yakin');gl.uniform4fv(v.E,HC[22+k.y]);gl.uniform4fv(v.N,HC[k.y]);gl.uniform4fv(v.B,HC[11+k.y]);gl.uniform1f(v.p,k.po);gl.uniform1f(v.o,o);gl.uniform1f(v.v,YR.y[k.y].c);gl.uniform3fv(v.r,RGB[k.no]);cz(v,x+Math.sin(Zmn*.9+k.no)*.25,q,r[2],r[3]);
@@ -276,7 +276,8 @@ function topCiz(t){const a=sinir(t.t/UCUS,0,1),x=t.x0+(t.x-t.x0)*a,y=t.y0+(t.y-t
 // ---------- Nişan ve atış
 const yari=()=>Math.min(W*.535,H*.45),s0=()=>H/Math.min(1250,EN*.62*H/W),s1=()=>yari()/122,nokta=()=>[V.x+V.sx,V.y+V.sy-V.tep*(V.z>.5?9:26)];
 const oynar=()=>G.d==='kos'&&!bitti&&Tz>=0;
-function sinirla(){const s=V.z>.5?s1():s0(),a=V.z>.5?yari()*.9/s:W/2/s,b=V.z>.5?yari()*.9/s:H/2/s;V.hx=sinir(V.hx,a,EN-a);V.hy=sinir(V.hy,b,BY-b)}
+// Artı işareti her saklanma yerine gelebilsin diye bakış resmin kenarına kadar gider; dışarıda kalan yer aynalanmış sokakla dolar
+function sinirla(){const z=V.z>.5,a=z?yari()*.9/s1():120,b=z?a:H/2/s0();V.hx=sinir(V.hx,a,EN-a);V.hy=sinir(V.hy,z?b:Math.min(b,430),BY-b)}
 function bakin(dx,dy,k=1){if(G.d!=='kos')return;const s=V.s;let y=k*(V.zi?1:1.25);if(V.zi){const a=nokta();for(const q of K)if(q!==ben&&q.c&&!q.git&&q.ct>.6){const m=YM(q.y,poz(q));if(Math.hypot(m[0]-a[0],m[1]+8-a[1])<30){y*=.6;break}}}V.hx+=dx/s*y;V.hy+=dy/s*y;sinirla();if(Math.abs(dx)+Math.abs(dy)>1.5)V.dur=0}
 function durbun(a=!V.zi,x,y){if(!ben||a&&!ben.c)return;if(V.zi!==a){V.zi=a;SE.zum();$('yZ').setAttribute('aria-pressed',a);ben.z=a?1:0;V.dur=0}if(x!=null){V.hx=x;V.hy=y}sinirla()}
 function at_(k,x,y,h,no){let t={k,x,y,h,t:0,s:no,v:h?h.k.y:-1};if(k===ben){const s=V.s,a=nokta();t.x0=a[0]+(V.z>.5?0:W*.03/s);t.y0=a[1]+H*(V.z>.5?.62:.33)/s;t.b0=(V.z>.5?46:30)/s;t.b1=6}
