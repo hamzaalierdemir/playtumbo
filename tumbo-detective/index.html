@@ -108,6 +108,8 @@ const kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),yz=(s,o)=
 const oku=(k,v=null)=>{try{return JSON.parse(localStorage.getItem('pt_'+k))??v}catch{return v}},yaz=(k,v)=>{try{v==null?localStorage.removeItem('pt_'+k):localStorage.setItem('pt_'+k,JSON.stringify(v))}catch{}};
 const GUN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),say=n=>n.toLocaleString(LANG),sure=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const rast=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},kar=(l,r=Math.random)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=r()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+// Site sayacına haber: o oyun başladı, p paylaşıldı, l linkle geldi, r oda açıldı. Tek kişilik oyunda ilk hamlede sayılır
+const SYO=k=>{(window.SY_??=[]).push(k)};let oyn_=0;const oynandi=()=>{if(!oyn_){oyn_=1;SYO('o')}},yeniTur=()=>{oyn_=0};
 // Sesler: dosya yok, tarayıcı üretir
 let ses=oku('ses',1),ac;
 function bip(f,s=.09,g=.1,kay=0,tur='sine',son=f){if(!ses)return;try{ac??=new(window.AudioContext||webkitAudioContext);if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+kay;o.type=tur;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(son,t+s);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+s);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+s+.02)}catch{}}
@@ -124,8 +126,8 @@ const yildizBild=()=>{if(yildiz()){bild('⭐ '+T.yil);S.iyi(5)}};hedefCiz();
 // Sıradaki oyun: önce bugün yıldızı alınmamış olan
 function siradaki(){const y=yilk().a,o=OYUNLAR.filter(x=>x.id!==ID),a=o.filter(x=>x.y&&!y.includes(x.id)),l=a.length?a:o;return l[Math.random()*Math.min(3,l.length)|0]}
 const sirad=()=>{const o=siradaki();return`<a class="sirad" href="../${o.yol}/${location.protocol==='file:'?'index.html':''}"><img src="../img/${o.res}-k.webp" alt="" width="480" height="240"><span><small>${T.sira}</small><b>${kac(o.ad)}</b></span><u></u></a>`};
-async function paylas(m,u=ADRES||location.href.split('#')[0]){const d={text:m,url:u};if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}kopya(m+' '+u)}
-async function kopya(s){try{await navigator.clipboard.writeText(s);bild(T.kop)}catch{const a=el('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';($('son').open?$('son'):document.body).append(a);a.select();let t=false;try{t=document.execCommand('copy')}catch{}a.remove();if(t)bild(T.kop);else prompt('',s)}}
+async function paylas(m,u=ADRES||location.href.split('#')[0]){const d={text:m,url:u};if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(d);SYO('p');return}catch(e){if(e.name==='AbortError')return}}kopya(m+' '+u)}
+async function kopya(s){SYO('p');try{await navigator.clipboard.writeText(s);bild(T.kop)}catch{const a=el('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';($('son').open?$('son'):document.body).append(a);a.select();let t=false;try{t=document.execCommand('copy')}catch{}a.remove();if(t)bild(T.kop);else prompt('',s)}}
 // Oyun sonu penceresi: d={bas,buy,alt,pay,ana:[yazı,iş],yeni}
 function bitis(d){const y=d.yil&&yildiz(),p=$('son');p.innerHTML=`<h2>${kac(d.bas)}</h2>${d.buy!=null?`<div class="buy">${d.buy}</div>`:''}<div class="alt3">${d.alt||''}</div>${d.yeni?`<div class="yl">🏆 ${T.yenir}</div> `:''}${y?`<div class="yl">⭐ ${T.yil}</div>`:''}<div class="dg"><button class="ana" id="s1">${kac(d.ana[0])}</button>${d.pay?`<button class="ana acik" id="s2">${T.pay}</button>`:''}${d.ek?`<button class="ana acik" id="s3">${kac(d.ek[0])}</button>`:''}</div>${sirad()}`;
  $('s1').onclick=()=>{p.close();d.ana[1]()};if(d.pay)$('s2').onclick=()=>paylas(d.pay);if(d.ek)$('s3').onclick=()=>{p.close();d.ek[1]()};p.oncancel=e=>e.preventDefault();if(!p.open)p.showModal();p.focus()}
@@ -152,7 +154,7 @@ function ana(){V=null;durdur();const n=oku('ded_n',1),o=ODL[(n-1)%3],g=oku('ded_
  $('dfr').innerHTML=`<img src="${RSM('dedektif')}" alt="" width="150" height="210" style="height:50px;width:auto"><b style="font-size:17px;line-height:1.2">⭐ ${say(oku('ded_y',0))}</b><span style="color:#aebbe6;font-size:15px;line-height:1.25">${T.yildizlar}</span>`;
  $('bs').onclick=()=>{S.dok();vakaAc(n*7919+31,n,(n-1)%3)};$('gn').onclick=()=>{S.dok();vakaAc(GUN()*104729+7,6,null,1)}}
 const BSR=()=>({yirtik,golge,iz,kablo,yol,kasa,karanlik,sira});
-function vakaAc(t,n,oda,gun){const v=vakaKur(t,n);V={...v,n,gun,oda:oda??v.oda,hata:0,t0:Date.now(),bul:[],el:new Set,yer:[],bos:0};const q=Object.keys(BSR());V.blm=n===1&&!gun?['yirtik','golge','iz']:kar(q,gun?v.r:Math.random).slice(0,V.k.length);V.z=gun?1:n<3?0:n<7?1:n<14?2:3;odaAc()}
+function vakaAc(t,n,oda,gun){SYO('o');const v=vakaKur(t,n);V={...v,n,gun,oda:oda??v.oda,hata:0,t0:Date.now(),bul:[],el:new Set,yer:[],bos:0};const q=Object.keys(BSR());V.blm=n===1&&!gun?['yirtik','golge','iz']:kar(q,gun?v.r:Math.random).slice(0,V.k.length);V.z=gun?1:n<3?0:n<7?1:n<14?2:3;odaAc()}
 // ---------- Oda: eşyalar dokunma haritasından (d-<oda>-iz.webp) seçilir
 const resimYukle=s=>new Promise((r,h)=>{const i=new Image;i.onload=()=>r(i);i.onerror=h;i.src=s});
 async function odaAc(){const v=V,o=ODL[V.oda][0];H.innerHTML=`<div class="od" id="od" style="background-image:url(${RSM(o)})"></div>`;defter();
@@ -242,4 +244,12 @@ function yakala(){durdur();const v=V,o=ODL[v.oda],a=adi(v.s),g=(Date.now()-v.t0)
 ana();
 
 </script><script>if(location.hostname==='playtumbo.com'&&!navigator.webdriver){const u='https://pawcity.goatcounter.com/count?p='+encodeURIComponent('/playtumbo'+location.pathname.replace('index.html',''))+'&t='+encodeURIComponent(document.title)+'&e=false&r='+encodeURIComponent((/[?&]k=([\w-]{1,20})/.exec(location.search)||[])[1]||document.referrer)+'&s='+screen.width+'&b=0&rnd='+Math.random().toString(36).slice(2,7);let g=false;try{g=navigator.sendBeacon(u)}catch{}if(!g)new Image().src=u}</script>
+<script>(()=>{const H=location.hostname,D=H==='localhost'&&localStorage.pt_sydene;if(H!=='playtumbo.com'&&!D||navigator.webdriver&&!D)return;const al=k=>{try{return localStorage.getItem(k)}catch{return null}};if(al('pt_sayma')==='1')return;
+const L=location,yol=L.pathname.replace(/index\.html$/,'').replace(/^\/|\/$/g,''),rf=(()=>{try{const h=new URL(document.referrer).hostname.replace(/^www\./,'');return h===H?'':h}catch{return''}})(),n=((/[?&]k=([\w-]{1,20})/.exec(L.search)||[])[1]||rf).toLowerCase();let ilk=1,sn=0,tk=Date.now(),son=tk,gd=tk;
+for(const e of['pointerdown','pointermove','keydown','wheel','touchmove'])addEventListener(e,()=>{son=Date.now()},{passive:true,capture:true});
+const yolla=()=>{const z=Date.now(),l=(window.SY_||[]).splice(0),c=x=>l.filter(y=>y===x).length,s=Math.round(sn);if(!ilk&&!l.length&&s<1)return;const m={y:yol,s,o:c('o'),p:c('p'),l:c('l'),r:c('r')},g=Math.floor((z+108e5)/864e5)+'',a=(al('pt_gz')||'').split('|'),bu=a[0]===g;
+if(ilk)m.g=1;if(!bu){m.k=a[0]?1:2;m.n=n;m.m=matchMedia('(pointer:coarse)').matches?1:0}if(!bu||!a.includes(yol,1)){m.q=1;try{localStorage.setItem('pt_gz',(bu?a.join('|'):g)+'|'+yol)}catch{}}
+ilk=0;sn=0;gd=z;const t=JSON.stringify(m);if(D)return top.SYDENE?.(t);try{if(navigator.sendBeacon('https://playtumbo-oda.hamzaalierdemirr.workers.dev/olay',t))return}catch{}fetch('https://playtumbo-oda.hamzaalierdemirr.workers.dev/olay',{method:'POST',body:t,keepalive:true}).catch(()=>{})};
+setInterval(()=>{const z=Date.now();if(!document.hidden&&z-son<12e4)sn+=Math.min(5,(z-tk)/1e3);tk=z;if(ilk&&sn>=4||z-gd>18e4)yolla()},1e3);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)yolla()});addEventListener('pagehide',yolla)})()</script>
 <script>(()=>{const h=document.documentElement,b=document.getElementById('tema');if(!b)return;const g=()=>{const k=h.classList.contains('gece');b.setAttribute('aria-pressed',k);document.querySelector('meta[name=theme-color]')?.setAttribute('content',k?'#0f1629':'#1b3a8f')};b.onclick=()=>{const k=h.classList.toggle('gece');try{localStorage.setItem('pt_tema',JSON.stringify(k?'gece':'gunduz'))}catch{}g()};g()})()</script></body></html>
